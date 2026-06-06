@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: moontvplus-web-live
+    runtime: image
+    plan: free
+    image:
+      url: ghcr.io/mtvpls/moontvplus-web-live:latest
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: WEB_LIVE_API_TOKEN
+        sync: false
+      - key: DOUYIN_COOKIE
+        sync: false
+      - key: REQUEST_TIMEOUT_MS
+        value: 12000
